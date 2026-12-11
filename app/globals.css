@@ -1,0 +1,131 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+:root {
+  color-scheme: light;
+
+  /* Sticker Palette */
+  --background: #fef7ff;
+  --surface-container-low: #ffffff;
+  --surface-container: #f8eef8;
+  --surface-container-high: #f2e8f2;
+
+  /* Ink */
+  --on-surface: #2e1a28;
+  --on-surface-variant: #604868;
+
+  /* Rules */
+  --outline: #907898;
+  --outline-variant: #dcc8e0;
+
+  /* Accents */
+  --primary: #c2207f;
+  --on-primary: #ffffff;
+  --primary-container: #f080c0;
+  --on-primary-container: #2e1a28;
+  --secondary: #7c52aa;
+  --on-secondary: #ffffff;
+  --secondary-container: #ebe0f7;
+  --tertiary: #0096cc;
+  --tertiary-container: #dff5fd;
+  --error: #c53030;
+  --on-error: #ffffff;
+  --error-container: #fde8e8;
+
+  /* Semantic */
+  --positive: #15803d;
+  --positive-container: #dcfce7;
+  --warning: #b45309;
+  --warning-container: #fef3c7;
+
+  /* Radius & Shadows */
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+
+  --shadow-sticker: 0 8px 24px -4px rgba(194, 32, 127, 0.12), 0 4px 12px -2px rgba(124, 82, 170, 0.08);
+  --shadow-hover: 0 16px 32px -6px rgba(194, 32, 127, 0.2), 0 8px 16px -4px rgba(124, 82, 170, 0.12);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: 'Noto Sans Arabic', 'DM Sans', sans-serif;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+
+/* Sticker UI Layout */
+.page-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.sticker-card {
+  background-color: #ffffff;
+  border: 3px solid var(--outline-variant);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sticker);
+  padding: 28px;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.sticker-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-3px);
+}
+
+.badge-sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  background-color: var(--secondary-container);
+  color: var(--secondary);
+  border: 1.5px solid var(--secondary);
+}
+
+.en-sub {
+  display: block;
+  font-size: 0.88em;
+  color: var(--on-surface-variant);
+  font-weight: 400;
+  margin-top: 4px;
+  direction: ltr;
+  text-align: inherit;
+}
+
+body.hide-english .en-sub,
+body.hide-english .en-text {
+  display: none !important;
+}
+
+.quran-text {
+  font-family: 'Noto Sans Arabic', serif;
+  font-size: 1.6rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* Animations */
+@keyframes bouncePulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15) rotate(-3deg); }
+  100% { transform: scale(1); }
+}
+
+.bounce-now {
+  animation: bouncePulse 0.45s ease-in-out infinite alternate;
+}
